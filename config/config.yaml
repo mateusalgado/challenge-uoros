@@ -1,0 +1,54 @@
+# SDTI Configuration - Software-Defined Tax Intelligence
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  debug: false
+
+database:
+  host: "localhost"
+  port: 5432
+  name: "sdti_local.db"
+  user: ""
+  password: ""
+  type: "sqlite"
+
+connectors:
+  bank:
+    type: "bank"
+    api_url: ""
+    api_key: ""
+    csv_path: "data/bank_transactions.csv"
+    bank_name: "Demo Bank"
+  
+  excel_historical:
+    type: "excel"
+    file_path: "data/historical_data.xlsx"
+    sheet_name: 0
+    data_type: "historical"
+  
+  excel_forecast:
+    type: "excel"
+    file_path: "data/forecast_data.xlsx"
+    sheet_name: 0
+    data_type: "forecast"
+  
+  excel_config:
+    type: "excel"
+    file_path: "data/config_data.xlsx"
+    sheet_name: 0
+    data_type: "config"
+  
+  erp:
+    type: "bank"  # Reuse BankConnector for ERP data
+    csv_path: "data/erp_invoices.csv"
+    bank_name: "ERP System"
+
+events:
+  log_file: "logs/events.log"
+  enable_metrics: true
+
+logging:
+  level: "INFO"
+  file: "logs/sdti.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

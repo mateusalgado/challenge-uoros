@@ -1,0 +1,125 @@
+# Alert Rules for SDTI
+# Prometheus alert configuration
+
+groups:
+  - name: sdti.rules
+    rules:
+      # High CPU usage alert
+      - alert: HighCPUUsage
+        expr: 100 - (avg by(instance) (irate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage"
+          description: "CPU usage is above 80% for more than 5 minutes on {{ $labels.instance }}"
+
+      # High memory usage alert
+      - alert: HighMemoryUsage
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory usage"
+          description: "Memory usage is above 85% for more than 5 minutes on {{ $labels.instance }}"
+
+      # Low disk space alert
+      - alert: LowDiskSpace
+        expr: (1 - (node_filesystem_avail_bytes / node_filesystem_size_bytes)) * 100 > 90
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Low disk space"
+          description: "Disk usage is above 90% for more than 5 minutes on {{ $labels.instance }}"
+
+      # API unavailable alert
+      - alert: APIUnavailable
+        expr: up{job="sdti-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "SDTI API unavailable"
+          description: "SDTI API has been down for more than 1 minute"
+
+      # High API latency alert
+      - alert: HighAPILatency
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])) > 2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High API latency"
+          description: "API latency is above 2 seconds for more than 5 minutes"
+
+      # High API error rate alert
+      - alert: HighAPIErrorRate
+        expr: rate(http_requests_total{status=~"5.."}[5m]) / rate(http_requests_total[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High API error rate"
+          description: "API error rate is above 10% for more than 5 minutes"
+
+      # PostgreSQL unavailable alert
+      - alert: PostgreSQLUnavailable
+        expr: up{job="postgres"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "PostgreSQL unavailable"
+          description: "PostgreSQL has been down for more than 1 minute"
+
+      # Redis unavailable alert
+      - alert: RedisUnavailable
+        expr: up{job="redis"} == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Redis unavailable"
+          description: "Redis has been down for more than 1 minute"
+
+      # High PostgreSQL connections alert
+      - alert: HighPostgreSQLConnections
+        expr: pg_stat_database_numbackends / pg_settings_max_connections * 100 > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High PostgreSQL connection count"
+          description: "PostgreSQL connections are above 80% of max connections"
+
+      # High Tax Risk Ratio alert
+      - alert: HighTaxRiskRatio
+        expr: sdti_tax_risk_ratio > 0.15
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High Tax Risk Ratio"
+          description: "Tax Risk Ratio is above threshold (0.15): {{ $value }}"
+
+      # Sync failure alert
+      - alert: SyncFailure
+        expr: increase(sdti_sync_errors_total[5m]) > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Sync failure"
+          description: "Sync errors detected in the last 5 minutes"
+
+      # Disconnected connectors alert
+      - alert: ConnectorDisconnected
+        expr: sdti_connector_status == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Connector disconnected"
+          description: "Connector {{ $labels.connector }} has been disconnected for more than 2 minutes"

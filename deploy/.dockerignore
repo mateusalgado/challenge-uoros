@@ -1,0 +1,88 @@
+# Files and directories to be ignored in Docker build
+
+# Virtual environments
+venv/
+venv_local/
+env/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Git
+.git/
+.gitignore
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Logs
+logs/
+*.log
+
+# Data (will be mounted as volume)
+data/
+
+# Backup
+backups/
+
+# SSL certificates
+ssl/
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# Documentation
+README.md
+README_DOCKER.md
+*.md
+
+# Scripts (will be copied explicitly if needed)
+scripts/
+
+# Test files
+tests/
+pytest.ini
+
+# Temporary files
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# Node modules (if any)
+node_modules/
+
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+
+# Jupyter notebooks
+*.ipynb
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
