@@ -1,0 +1,15 @@
+# Grafana Dashboard Configuration
+# Automatic dashboard configuration
+
+apiVersion: 1
+
+providers:
+  - name: 'SDTI Dashboards'
+    orgId: 1
+    folder: 'SDTI'
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    allowUiUpdates: true
+    options:
+      path: /etc/grafana/provisioning/dashboards

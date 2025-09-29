@@ -1,0 +1,44 @@
+# Grafana Data Sources Configuration
+# Automatic Prometheus data source configuration
+
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    type: prometheus
+    access: proxy
+    url: http://sdti-prometheus:9090
+    isDefault: true
+    editable: true
+    jsonData:
+      httpMethod: POST
+      queryTimeout: 60s
+      timeInterval: 15s
+      manageAlerts: true
+      alertmanagerUid: alertmanager
+    secureJsonData: {}
+    version: 1
+
+  - name: PostgreSQL
+    type: postgres
+    access: proxy
+    url: sdti-postgres:5432
+    database: sdti
+    user: sdti_user
+    secureJsonData:
+      password: sdti_password
+    jsonData:
+      sslmode: disable
+      maxOpenConns: 0
+      maxIdleConns: 2
+      connMaxLifetime: 14400
+    version: 1
+
+  - name: Redis
+    type: redis-datasource
+    access: proxy
+    url: sdti-redis:6379
+    jsonData:
+      client: standalone
+      timeout: 10s
+    version: 1
